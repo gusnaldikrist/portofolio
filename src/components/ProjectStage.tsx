@@ -292,25 +292,61 @@ export function ProjectStage({ projects }: ProjectStageProps) {
         </GlassPanel>
       </div>
 
-      {/* Mobile Pill Tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden">
-        {projects.map((project, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <button
-              key={project.id}
-              type="button"
-              onClick={() => selectProject(idx)}
-              className={`shrink-0 rounded-full px-3.5 py-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
-                isActive
-                  ? "bg-[#1D4ED8] text-white shadow-sm"
-                  : "glass-panel text-[#475569] hover:text-[#0F172A]"
-              }`}
-            >
-              {project.dockLabel}
-            </button>
-          );
-        })}
+      {/* Centered Project Switcher Dock ABOVE Carousel (Desktop & Mobile) */}
+      <div className="flex justify-center">
+        <GlassPanel
+          variant="dock"
+          className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full px-2 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-1.5 sm:px-2.5"
+        >
+          <button
+            type="button"
+            onClick={() => stepBy(-1)}
+            aria-label="Projek sebelumnya"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#475569] transition-all duration-150 hover:bg-white hover:text-[#0F172A] active:scale-95 lg:flex cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          {projects.map((project, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => selectProject(idx)}
+                className={`relative shrink-0 rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors duration-200 active:scale-[0.98] cursor-pointer ${
+                  isActive
+                    ? "font-bold text-white"
+                    : "font-medium text-[#475569] hover:bg-white/75 hover:text-[#0F172A]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="project-dock-active-pill"
+                    transition={{
+                      type: "spring",
+                      stiffness: 420,
+                      damping: 32,
+                      mass: 0.8,
+                    }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-[#1D4ED8] shadow-[0_2px_10px_rgba(29,78,216,0.32)]"
+                  />
+                )}
+                <span className="relative z-10">{project.dockLabel}</span>
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => stepBy(1)}
+            aria-label="Projek berikutnya"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#475569] transition-all duration-150 hover:bg-white hover:text-[#0F172A] active:scale-95 lg:flex cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </GlassPanel>
       </div>
 
       {/* Desktop 3D Perspective Stage (Z-depth translate3d + rotateY + Edge Mask, no hover-scrubbing) */}
@@ -585,50 +621,6 @@ export function ProjectStage({ projects }: ProjectStageProps) {
           </motion.div>
         </AnimatePresence>
       </GlassPanel>
-
-      {/* Floating App Dock (Desktop) */}
-      <div className="hidden justify-center lg:flex">
-        <GlassPanel
-          variant="dock"
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5"
-        >
-          <button
-            type="button"
-            onClick={() => stepBy(-1)}
-            aria-label="Projek sebelumnya"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[#475569] transition-colors hover:bg-white hover:text-[#0F172A] cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-
-          {projects.map((project, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => selectProject(idx)}
-                className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-all duration-200 active:scale-[0.98] cursor-pointer ${
-                  isActive
-                    ? "bg-[#1D4ED8] font-bold text-white shadow-sm"
-                    : "font-medium text-[#475569] hover:-translate-y-0.5 hover:bg-white/80 hover:text-[#0F172A]"
-                }`}
-              >
-                {project.dockLabel}
-              </button>
-            );
-          })}
-
-          <button
-            type="button"
-            onClick={() => stepBy(1)}
-            aria-label="Projek berikutnya"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[#475569] transition-colors hover:bg-white hover:text-[#0F172A] cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </GlassPanel>
-      </div>
 
       <ScreenshotLightbox
         project={lightboxOpen ? activeProject : null}

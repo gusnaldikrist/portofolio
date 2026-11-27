@@ -14,7 +14,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section aria-labelledby="hero-name" className="w-full">
+    <section id="profil" aria-labelledby="hero-name" className="w-full scroll-mt-6">
       <GlassPanel
         variant="elevated"
         className="rounded-3xl p-6 sm:p-8 lg:px-9 lg:py-8"
