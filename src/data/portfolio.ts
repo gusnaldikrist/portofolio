@@ -1,0 +1,361 @@
+export type WindowType = "web" | "plugin" | "desktop";
+
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  indexLabel: string;
+  dockLabel: string;
+  title: string;
+  category: string;
+  badge: string;
+  windowType: WindowType;
+  titleBarLabel: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  liveUrl?: string;
+  githubUrl?: string;
+  screenshots: ProjectScreenshot[];
+}
+
+export interface PublicationItem {
+  id: string;
+  title: string;
+  venue: string;
+  year: number;
+  indexBadge: string;
+  url: string;
+  summary: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  organization: string;
+  period: string;
+  location: string;
+  highlights: string[];
+}
+
+export interface CredentialItem {
+  id: string;
+  title: string;
+  issuer: string;
+  period: string;
+  badge: string;
+  detail?: string;
+}
+
+export interface ProfileInfo {
+  name: string;
+  shortName: string;
+  roleBadge: string;
+  location: string;
+  bio: string;
+  email: string;
+  phone: string;
+  avatarSrc: string;
+  cvPdfUrl: string;
+  links: {
+    scholar: string;
+    github: string;
+    linkedin: string;
+    website: string;
+  };
+}
+
+export interface PortfolioData {
+  profile: ProfileInfo;
+  projects: ProjectItem[];
+  publications: PublicationItem[];
+  experiences: ExperienceItem[];
+  education: {
+    degree: string;
+    institution: string;
+    period: string;
+    location: string;
+    gpa: string;
+    thesis: string;
+  };
+  credentials: CredentialItem[];
+}
+
+export const portfolioData: PortfolioData = {
+  profile: {
+    name: "Gusnaldi Kristiadi Syah",
+    shortName: "GUSNALDI.OS",
+    roleBadge: "Pustakawan & Tech Enthusiast · Fkominfo Universitas Garut",
+    location: "Garut, Jawa Barat",
+    bio: "Menjembatani tata kelola perpustakaan fakultas end-to-end dengan otomasi praktis & AI — dari revitalisasi koleksi fisik ke OPAC SLiMS hingga membangun repositori mandiri SUAKA.",
+    email: "gusnaldikrist@gmail.com",
+    phone: "+6281214733783",
+    avatarSrc: "/images/profile.jpg",
+    cvPdfUrl: "/cv/CV_Gusnaldi-Kristiadi-Syah.pdf",
+    links: {
+      scholar: "https://scholar.google.co.id/citations?user=YO8D3lYAAAAJ",
+      github: "https://github.com/gusnaldikrist",
+      linkedin: "https://id.linkedin.com/in/tristiadis",
+      website: "https://tristiadis.vercel.app/",
+    },
+  },
+  projects: [
+    {
+      id: "suaka",
+      indexLabel: "01",
+      dockLabel: "01 SUAKA",
+      title: "SUAKA (Sistem Unggah Akses Karya Ilmiah)",
+      category: "Repositori Sistem",
+      badge: "WEB APP · LIVE",
+      windowType: "web",
+      titleBarLabel: "https://lib.fkominfo.uniga.ac.id",
+      summary:
+        "Membuka akses daring 447 karya ilmiah kampus secara mandiri tanpa ketergantungan perangkat lunak berbayar.",
+      problem:
+        "Skripsi mahasiswa sebelumnya hanya tersimpan lokal dan sulit ditelusuri secara daring oleh sivitas akademika.",
+      solution:
+        "Membangun platform repositori web mandiri dengan pencarian cepat, pratinjau PDF publik, dan ekspor sitasi otomatis APA 7th & BibTeX.",
+      liveUrl: "https://lib.fkominfo.uniga.ac.id",
+      githubUrl: "https://github.com/gusnaldikrist/thesis-repo",
+      screenshots: [
+        {
+          src: "/images/projects/suaka-0.png",
+          alt: "Halaman beranda repositori SUAKA",
+          caption: "Beranda utama repositori karya ilmiah SUAKA",
+        },
+        {
+          src: "/images/projects/suaka-1.png",
+          alt: "Antarmuka penelusuran repositori SUAKA",
+          caption: "Pencarian dan daftar karya ilmiah di repositori SUAKA",
+        },
+        {
+          src: "/images/projects/suaka-2.png",
+          alt: "Pratinjau dokumen dan ekspor sitasi SUAKA",
+          caption: "Pratinjau PDF publik beserta ekspor sitasi APA 7th & BibTeX",
+        },
+        {
+          src: "/images/projects/suaka-3.png",
+          alt: "Halaman detail dan pengelolaan SUAKA",
+          caption: "Tampilan detail arsip karya ilmiah dan metadata SUAKA",
+        },
+      ],
+    },
+    {
+      id: "slims-excel",
+      indexLabel: "02",
+      dockLabel: "02 SLiMS Excel",
+      title: "SLiMS Ekspor Koleksi & Eksemplar Excel",
+      category: "Plugin SLiMS",
+      badge: "PHP PLUGIN · OPEN SOURCE",
+      windowType: "plugin",
+      titleBarLabel: "SLiMS 9 Bulian · Plugin Pelaporan (.xlsx)",
+      summary:
+        "Mengotomasi laporan inventaris dan stok opname 21 kolom ke Excel (.xlsx) lengkap dengan hitung stok fisik otomatis.",
+      problem:
+        "Fitur ekspor bawaan SLiMS hanya mengunduh daftar judul tanpa menghitung stok eksemplar di rak, dipinjam, atau rusak.",
+      solution:
+        "Membuat plugin pelaporan 21 kolom yang merangkum satu judul satu baris dengan kalkulasi stok otomatis, freeze pane, dan filter siap pakai.",
+      githubUrl: "https://github.com/gusnaldikrist/slims-export-koleksi-excel",
+      screenshots: [
+        {
+          src: "/images/projects/slims-excel-1.png",
+          alt: "Panel plugin Ekspor Koleksi & Eksemplar di SLiMS 9 Bulian",
+          caption: "Halaman filter & unduh laporan pada menu Reporting SLiMS",
+        },
+        {
+          src: "/images/projects/slims-excel-2.png",
+          alt: "Hasil file Excel 21 kolom dari plugin SLiMS",
+          caption: "Output spreadsheet .xlsx 21 kolom dengan kalkulasi stok otomatis",
+        },
+      ],
+    },
+    {
+      id: "slims-self-checkout",
+      indexLabel: "03",
+      dockLabel: "03 Self-Checkout",
+      title: "SLiMS Self-Checkout (Anjungan Sirkulasi Mandiri)",
+      category: "Plugin SLiMS",
+      badge: "PLUGIN KIOSK",
+      windowType: "plugin",
+      titleBarLabel: "SLiMS 9 Bulian · Kiosk Anjungan Mandiri",
+      summary:
+        "Memungkinkan pemustaka meminjam dan memperpanjang masa pinjam buku secara mandiri via barcode scanner.",
+      problem:
+        "Antrean layanan sirkulasi pada jam sibuk membutuhkan keterlibatan penuh pustakawan untuk transaksi rutin.",
+      solution:
+        "Mengembangkan plugin anjungan mandiri (kiosk) terintegrasi SLiMS 9 Bulian dengan pemindaian kartu anggota dan barcode buku.",
+      screenshots: [
+        {
+          src: "/images/projects/slims-kiosk-1.png",
+          alt: "Antarmuka kiosk SLiMS Self-Checkout",
+          caption: "Tampilan anjungan peminjaman mandiri dengan barcode scanner",
+        },
+        {
+          src: "/images/projects/slims-kiosk-2.png",
+          alt: "Proses transaksi perpanjangan SLiMS Self-Checkout",
+          caption: "Status transaksi dan perpanjangan masa pinjam mandiri",
+        },
+      ],
+    },
+    {
+      id: "pindex",
+      indexLabel: "04",
+      dockLabel: "04 PINDEX",
+      title: "PINDEX",
+      category: "Aplikasi Desktop",
+      badge: "DESKTOP · OFFLINE-FIRST",
+      windowType: "desktop",
+      titleBarLabel: "PINDEX.exe · Pencarian Dokumen Kerja",
+      summary:
+        "Aplikasi desktop Windows untuk temu balik cepat dokumen kerja, SOP operasional, dan logbook tanpa koneksi internet.",
+      problem:
+        "Berkas SOP operasional dan arsip kerja harian yang tersebar di folder lokal memakan waktu saat dicari mendadak.",
+      solution:
+        "Membangun aplikasi desktop ringan berbasis offline-first untuk mengindeks dan menelusuri dokumen kerja secara instan.",
+      screenshots: [
+        {
+          src: "/images/projects/pindex-1.png",
+          alt: "Antarmuka aplikasi desktop PINDEX",
+          caption: "Pencarian cepat dokumen SOP dan logbook kerja secara offline",
+        },
+      ],
+    },
+    {
+      id: "bibliosheet",
+      indexLabel: "05",
+      dockLabel: "05 BiblioSheet",
+      title: "BiblioSheet",
+      category: "Bibliometrik Tool",
+      badge: "WEB TOOL · LIVE",
+      windowType: "web",
+      titleBarLabel: "https://biblio-dash.vercel.app",
+      summary:
+        "Mengonversi metadata sitasi penelitian (.bib) menjadi tabel spreadsheet (.xlsx) untuk analisis tren riset dan kata kunci.",
+      problem:
+        "Pengolahan file bibliografi (.bib) secara manual untuk tabulasi tren publikasi dan kolaborasi penulis membutuhkan langkah berulang.",
+      solution:
+        "Menghadirkan web tool praktis untuk mengekstrak metadata .bib langsung menjadi laporan tabular siap olah.",
+      liveUrl: "https://biblio-dash.vercel.app/",
+      screenshots: [
+        {
+          src: "/images/projects/bibliosheet-1.png",
+          alt: "Antarmuka web tool BiblioSheet",
+          caption: "Halaman unggah dan konversi metadata .bib pada BiblioSheet",
+        },
+        {
+          src: "/images/projects/bibliosheet-2.png",
+          alt: "Hasil tabel analisis bibliometrik BiblioSheet",
+          caption: "Pratinjau tabel analisis tren publikasi dan ekspor .xlsx",
+        },
+      ],
+    },
+  ],
+  publications: [
+    {
+      id: "pub-mp-2026",
+      title:
+        "Bibliometric-Systematic Literature Review Implementasi Transformasi Perpustakaan Berbasis Inklusi Sosial di Indonesia Periode 2018-2025",
+      venue: "Media Pustakawan",
+      year: 2026,
+      indexBadge: "SINTA 2",
+      url: "https://ejournal.perpusnas.go.id/mp/article/view/5927",
+      summary:
+        "Kajian bibliometrik dan SLR implementasi transformasi perpustakaan berbasis inklusi sosial nasional.",
+    },
+    {
+      id: "pub-jip-2025",
+      title:
+        "Analisis Bibliometrik Kajian Fenomenologi pada Skripsi Mahasiswa Ilmu Komunikasi Universitas Garut Periode 2013-2024",
+      venue: "Jurnal Ilmu Perpustakaan (JIP)",
+      year: 2025,
+      indexBadge: "SINTA 4",
+      url: "https://ejournal3.undip.ac.id/index.php/jip/article/view/52710",
+      summary:
+        "Pemetaan tren riset dari pangkalan data 803 skripsi fakultas menggunakan Mendeley dan VOSviewer.",
+    },
+    {
+      id: "pub-icocas-2024",
+      title: "ChatGPT Potential for Improving Library Services",
+      venue: "ICOCAS 2024 · Atlantis Press",
+      year: 2024,
+      indexBadge: "INTERNASIONAL",
+      url: "https://www.atlantis-press.com/proceedings/icocas-24/126005731",
+      summary:
+        "Tinjauan sistematis potensi pemanfaatan AI untuk peningkatan layanan perpustakaan.",
+    },
+  ],
+  experiences: [
+    {
+      role: "Pustakawan",
+      organization: "Universitas Garut, Fakultas Komunikasi dan Informasi",
+      period: "Sep 2024 – Sekarang",
+      location: "Garut, Jawa Barat",
+      highlights: [
+        "Mengembangkan sistem repositori mandiri SUAKA (447 karya ilmiah) serta menginisiasi alur serah simpan digital skripsi & laporan magang beserta SOP perpustakaan.",
+        "Memproses ulang 947 judul (2.615 eksemplar) koleksi fisik dari nol ke OPAC SLiMS 9 Bulian serta menyelamatkan 166 arsip CD dan 803 metadata skripsi.",
+        "Menerapkan otomasi pengolahan data dengan skrip Python & spreadsheet terstruktur untuk penyiapan pangkalan data dukung akreditasi program studi.",
+        "Mengompilasi direktori jurnal SINTA serta mengelola layanan sirkulasi harian dan pengecekan plagiarisme Turnitin.",
+      ],
+    },
+    {
+      role: "Pustakawan Magang",
+      organization: "SMPN 27 Semarang",
+      period: "Des 2022 – Feb 2023",
+      location: "Semarang, Jawa Tengah",
+      highlights: [
+        "Entri data 1.000+ koleksi buku ke sistem InlisLite, klasifikasi 300+ judul DDC, dan evaluasi stock opname fisik rutin.",
+      ],
+    },
+  ],
+  education: {
+    degree: "S1 Ilmu Perpustakaan dan Informasi",
+    institution: "Universitas Diponegoro",
+    period: "Sep 2020 – Jun 2024",
+    location: "Semarang, Jawa Tengah",
+    gpa: "IPK 3.46/4.00",
+    thesis:
+      "Potensi ChatGPT Terhadap Layanan Perpustakaan: A Systematic Literature Review",
+  },
+  credentials: [
+    {
+      id: "cred-undip",
+      title: "S1 Ilmu Perpustakaan & Informasi",
+      issuer: "Universitas Diponegoro",
+      period: "2020–2024",
+      badge: "IPK 3.46",
+    },
+    {
+      id: "cred-dbs",
+      title: "DBS Foundation Coding Camp 2026 (Data Scientist)",
+      issuer: "Dicoding (Daring)",
+      period: "Apr – Jun 2026",
+      badge: "Data Scientist",
+      detail:
+        "Analisis data berbasis Python, data wrangling, EDA, dan visualisasi dataset terstruktur.",
+    },
+    {
+      id: "cred-perpusnas",
+      title: "Pelatihan Teknis Pengelolaan Perpustakaan",
+      issuer: "Perpustakaan Nasional RI",
+      period: "Jul – Ags 2025",
+      badge: "152 JPL · Memuaskan",
+    },
+    {
+      id: "cred-bangkit",
+      title: "Studi Independen Bangkit Academy",
+      issuer: "Google, Tokopedia, Gojek, Traveloka",
+      period: "Feb – Jun 2024",
+      badge: "AI & Tech",
+    },
+    {
+      id: "cred-toefl",
+      title: "TOEFL ITP",
+      issuer: "Service English Unit UNDIP",
+      period: "Nov 2023 – Nov 2025",
+      badge: "Skor 508",
+    },
+  ],
+};
