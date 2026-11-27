@@ -12,3 +12,19 @@ export function getNeighborIndices(activeIndex: number, length: number) {
     nextIndex: wrapIndex(activeIndex + 1, length),
   };
 }
+
+/**
+ * Computes the shortest signed offset (-2, -1, 0, +1, +2) around a circular ring.
+ */
+export function getSignedCircularOffset(
+  index: number,
+  activeIndex: number,
+  length: number
+): number {
+  if (length <= 0) return 0;
+  let diff = wrapIndex(index - activeIndex, length);
+  if (diff > length / 2) {
+    diff -= length;
+  }
+  return diff;
+}
