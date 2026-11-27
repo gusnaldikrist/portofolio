@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, GraduationCap } from "lucide-react";
+import { ArrowUpRight, GraduationCap, User } from "lucide-react";
 import { WindowChrome } from "@/components/WindowChrome";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import type { ProfileInfo } from "@/data/portfolio";
@@ -26,33 +26,59 @@ export function HeroSection({
       className="mx-auto w-full max-w-[1040px] scroll-mt-6"
     >
       <WindowChrome
-        title="Profil"
+        title={
+          <div className="flex items-center gap-2 pl-1">
+            <span
+              aria-hidden="true"
+              className="h-3.5 w-px bg-[#0F172A]/10"
+            />
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#1D4ED8]/12 text-[#1D4ED8]">
+              <User className="h-3 w-3" strokeWidth={2.4} />
+            </span>
+            <span className="text-xs font-semibold tracking-tight text-[#0F172A]">
+              Profil
+            </span>
+            <span className="hidden font-mono text-[11px] text-[#64748B] sm:inline">
+              / {profile.shortName.toLowerCase()}
+            </span>
+          </div>
+        }
+        rightSlot={
+          <span className="hidden font-mono text-[10px] font-medium text-[#64748B] sm:inline">
+            {profile.location}
+          </span>
+        }
         focused={focused}
+        alwaysColorLights
         onFocus={onFocus}
         bodyClassName="px-5 py-4 sm:px-7 sm:py-5 lg:px-8 lg:py-5"
       >
         <div className="flex flex-col items-center gap-4 text-center sm:grid sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-6 sm:gap-y-4 sm:text-left lg:grid-cols-[auto_1fr_auto] lg:gap-7">
-          {/* Portrait inside Window A with palette harmonization */}
-          <div className="relative h-[88px] w-[88px] shrink-0 overflow-hidden rounded-2xl bg-white/80 p-[3px] ring-1 ring-[#0F172A]/10 sm:h-[104px] sm:w-[104px] lg:h-[112px] lg:w-[112px]">
+          {/* Borderless Portrait blended into frosted surface */}
+          <div className="relative h-[116px] w-[116px] shrink-0 overflow-hidden rounded-2xl shadow-[0_10px_28px_rgba(15,23,42,0.1)] sm:h-[132px] sm:w-[132px] lg:h-[144px] lg:w-[144px]">
             {!imgError ? (
               <>
                 <img
                   src={profile.avatarSrc}
                   alt={`Foto profil ${profile.name}`}
-                  width={112}
-                  height={112}
+                  width={144}
+                  height={144}
                   onError={() => setImgError(true)}
-                  className="h-full w-full rounded-[13px] object-cover object-[50%_18%]"
+                  className="h-full w-full object-cover object-[50%_18%]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-[3px] rounded-[13px] bg-gradient-to-br from-[#1D4ED8] to-[#0F172A] opacity-30 mix-blend-color"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1D4ED8]/25 via-transparent to-[#0F172A]/20 mix-blend-color"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_20px_rgba(255,255,255,0.45)]"
                 />
               </>
             ) : (
               <div
                 aria-label={profile.name}
-                className="flex h-full w-full items-center justify-center rounded-[13px] bg-[#0F172A] font-mono text-xl font-bold text-white"
+                className="flex h-full w-full items-center justify-center bg-[#0F172A] font-mono text-xl font-bold text-white"
               >
                 GK
               </div>
@@ -71,12 +97,12 @@ export function HeroSection({
 
             <h1
               id="hero-name"
-              className="text-[clamp(1.75rem,3.4vw,2.65rem)] font-extrabold leading-[1.12] tracking-tight text-[#0F172A]"
+              className="text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-[1.15] tracking-tight text-[#0F172A]"
             >
               {profile.name}
             </h1>
 
-            <p className="max-w-[58ch] text-[15px] leading-relaxed text-[#334155] sm:text-base">
+            <p className="max-w-[58ch] text-sm leading-relaxed text-[#334155] sm:text-[15px]">
               {profile.bio}
             </p>
           </div>

@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, type PanInfo } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type PanInfo,
+} from "motion/react";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -211,8 +216,17 @@ export function ProjectStage({
   const didDragRef = useRef(false);
   const wasFocusedOnPointerDownRef = useRef(focused);
   const [isDraggingUI, setIsDraggingUI] = useState(false);
+  const [isStagePaused, setIsStagePaused] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const activeProject = projects[activeIndex];
+  const isAutoSlideActive =
+    !isStagePaused &&
+    !isDraggingUI &&
+    !lightboxOpen &&
+    !isTabHidden &&
+    !shouldReduceMotion;
 
   const apply3DTransforms = useCallback(() => {
     const stageW = stageRef.current?.clientWidth ?? 1200;
@@ -279,13 +293,30 @@ export function ProjectStage({
     startLoop();
   };
 
-  const stepBy = (delta: number) => {
-    onFocus?.();
-    targetRef.current += delta;
-    setActiveIndex((prev) => wrapIndex(prev + delta, projects.length));
-    setSlideIndex(0);
-    startLoop();
-  };
+  const stepBy = useCallback(
+    (delta: number, shouldFocus = true) => {
+      if (shouldFocus) onFocus?.();
+      targetRef.current += delta;
+      setActiveIndex((prev) => wrapIndex(prev + delta, projects.length));
+      setSlideIndex(0);
+      startLoop();
+    },
+    [onFocus, projects.length, startLoop]
+  );
+
+  useEffect(() => {
+    const onVisibility = () => setIsTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoSlideActive) return;
+    const timer = window.setInterval(() => {
+      stepBy(1, false);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [activeIndex, isAutoSlideActive, stepBy]);
 
   const stepSlide = useCallback(
     (delta: number) => {
@@ -384,6 +415,10 @@ export function ProjectStage({
       aria-label="Etalase Karya"
       aria-describedby="projek-desc"
       onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsStagePaused(true)}
+      onMouseLeave={() => setIsStagePaused(false)}
+      onFocusCapture={() => setIsStagePaused(true)}
+      onBlurCapture={() => setIsStagePaused(false)}
       className="flex w-full flex-col gap-3"
     >
       <p id="projek-desc" className="sr-only">
@@ -510,6 +545,24 @@ export function ProjectStage({
                       </div>
                     ) : undefined
                   }
+                  progressSlot={
+                    isCenter ? (
+                      <div
+                        aria-hidden="true"
+                        className="h-[2px] w-full overflow-hidden bg-[#0F172A]/[0.04]"
+                      >
+                        {isAutoSlideActive && (
+                          <motion.div
+                            key={`auto-progress-${activeIndex}`}
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: 5, ease: "linear" }}
+                            className="h-full w-full origin-left bg-[#1D4ED8]/65"
+                          />
+                        )}
+                      </div>
+                    ) : undefined
+                  }
                   bodyClassName="p-2.5 pt-2"
                 >
                   {/* Pure Unobstructed 16:10 Screenshot Area */}
@@ -604,6 +657,22 @@ export function ProjectStage({
               </button>
             </div>
           }
+          progressSlot={
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-full overflow-hidden bg-[#0F172A]/[0.04]"
+            >
+              {isAutoSlideActive && (
+                <motion.div
+                  key={`mobile-auto-progress-${activeIndex}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 5, ease: "linear" }}
+                  className="h-full w-full origin-left bg-[#1D4ED8]/65"
+                />
+              )}
+            </div>
+          }
           bodyClassName="p-2.5 pt-2"
         >
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#CBD5E1]/80 bg-[#F8FAFC]">
@@ -642,11 +711,6 @@ export function ProjectStage({
           </div>
         </WindowChrome>
       </motion.div>
-
-      {/* One-line Stage Hint */}
-      <p className="text-center font-mono text-[11px] text-[#64748B]">
-        Klik kartu samping, dock di bawah, atau geser
-      </p>
 
       {/* Dedicated Stable Info Bar Below Stage (Zero Drag Conflict) */}
       <GlassPanel
@@ -703,6 +767,11 @@ export function ProjectStage({
           </motion.div>
         </AnimatePresence>
       </GlassPanel>
+
+      {/* One-line Stage Hint */}
+      <p className="text-center font-mono text-[11px] text-[#64748B]">
+        Klik kartu samping, dock di bawah, atau geser
+      </p>
 
       <ScreenshotLightbox
         project={lightboxOpen ? activeProject : null}
