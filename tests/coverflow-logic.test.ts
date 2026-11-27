@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  getContinuousCircularOffset,
   getNeighborIndices,
   getSignedCircularOffset,
   wrapIndex,
@@ -25,4 +26,10 @@ test("getSignedCircularOffset returns shortest signed distance in 5-item ring", 
   assert.equal(getSignedCircularOffset(4, 0, 5), -1);
   assert.equal(getSignedCircularOffset(3, 0, 5), -2);
   assert.equal(getSignedCircularOffset(0, 4, 5), 1);
+});
+
+test("getContinuousCircularOffset interpolates smoothly across ring boundary", () => {
+  assert.equal(getContinuousCircularOffset(0, 4.5, 5), 0.5);
+  assert.equal(getContinuousCircularOffset(4, 4.5, 5), -0.5);
+  assert.equal(getContinuousCircularOffset(0, 5, 5), 0);
 });

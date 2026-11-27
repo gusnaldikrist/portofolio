@@ -28,3 +28,19 @@ export function getSignedCircularOffset(
   }
   return diff;
 }
+
+/**
+ * Computes continuous shortest signed distance for smooth rAF 3D interpolation.
+ */
+export function getContinuousCircularOffset(
+  index: number,
+  continuousPos: number,
+  length: number
+): number {
+  if (length <= 0) return 0;
+  let d = (((index - continuousPos) % length) + length) % length;
+  if (d > length / 2) {
+    d -= length;
+  }
+  return d;
+}
