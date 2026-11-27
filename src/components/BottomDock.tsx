@@ -54,7 +54,11 @@ const PAD_Y = 9;
 const MAX_SCALE = 1.38;
 const SPREAD = 68;
 
-export function BottomDock() {
+interface BottomDockProps {
+  onSectionSelect?: (id: SectionId) => void;
+}
+
+export function BottomDock({ onSectionSelect }: BottomDockProps) {
   const [mouseX, setMouseX] = useState<number | null>(null);
   const [active, setActive] = useState<SectionId>("profil");
   const [bouncing, setBouncing] = useState<string | null>(null);
@@ -129,6 +133,7 @@ export function BottomDock() {
 
   const handleSelect = (id: SectionId) => {
     setActive(id);
+    onSectionSelect?.(id);
     if (!reduceMotion) setBouncing(id);
     document.getElementById(id)?.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",

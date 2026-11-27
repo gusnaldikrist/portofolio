@@ -88,9 +88,9 @@ export const portfolioData: PortfolioData = {
   profile: {
     name: "Gusnaldi Kristiadi Syah",
     shortName: "GUSNALDI.OS",
-    roleBadge: "Pustakawan & Tech Enthusiast · Fkominfo Universitas Garut",
+    roleBadge: "Pustakawan & Tech Enthusiast",
     location: "Garut, Jawa Barat",
-    bio: "Menjembatani tata kelola perpustakaan fakultas end-to-end dengan otomasi praktis & AI — dari revitalisasi koleksi fisik ke OPAC SLiMS hingga membangun repositori mandiri SUAKA.",
+    bio: "Menjembatani tata kelola perpustakaan end-to-end dengan otomasi praktis & AI — dari revitalisasi koleksi dan OPAC SLiMS hingga membangun repositori mandiri SUAKA.",
     email: "gusnaldikrist@gmail.com",
     phone: "+6281214733783",
     avatarSrc: "/images/profile.jpg",

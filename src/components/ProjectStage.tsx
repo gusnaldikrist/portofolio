@@ -13,6 +13,7 @@ import {
   Puzzle,
 } from "lucide-react";
 import { GlassPanel } from "@/components/GlassPanel";
+import { WindowChrome } from "@/components/WindowChrome";
 import { ScreenshotLightbox } from "@/components/ScreenshotLightbox";
 import {
   getContinuousCircularOffset,
@@ -23,6 +24,118 @@ import type { ProjectItem, WindowType } from "@/data/portfolio";
 
 interface ProjectStageProps {
   projects: ProjectItem[];
+  focused?: boolean;
+  onFocus?: () => void;
+}
+
+function getTabLabel(dockLabel: string) {
+  return dockLabel.replace(/^\d+\s+/, "");
+}
+
+function BrowserTabBar({
+  projects,
+  activeIndex,
+  onSelect,
+  layoutPrefix,
+}: {
+  projects: ProjectItem[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+  layoutPrefix: string;
+}) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const activeTab = tabRefs.current[activeIndex];
+    if (!list || !activeTab) return;
+    const targetLeft =
+      activeTab.offsetLeft - (list.clientWidth - activeTab.offsetWidth) / 2;
+    list.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
+  }, [activeIndex]);
+
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIdx = wrapIndex(idx + 1, projects.length);
+    } else if (e.key === "ArrowLeft") {
+      nextIdx = wrapIndex(idx - 1, projects.length);
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = projects.length - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      e.stopPropagation();
+      onSelect(nextIdx);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
+
+  return (
+    <div
+      ref={listRef}
+      role="tablist"
+      aria-label="Projek dan tools yang dibangun"
+      aria-describedby="projek-desc"
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+      style={{
+        maskImage:
+          "linear-gradient(to right, transparent 0%, black 12px, black calc(100% - 12px), transparent 100%)",
+        WebkitMaskImage:
+          "linear-gradient(to right, transparent 0%, black 12px, black calc(100% - 12px), transparent 100%)",
+      }}
+      className="flex items-center gap-1 overflow-x-auto px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {projects.map((project, idx) => {
+        const isActive = idx === activeIndex;
+        return (
+          <button
+            key={project.id}
+            ref={(el) => {
+              tabRefs.current[idx] = el;
+            }}
+            role="tab"
+            type="button"
+            aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(idx);
+            }}
+            onKeyDown={(e) => handleTabKeyDown(e, idx)}
+            className={`relative shrink-0 rounded-lg px-2.5 py-1 font-mono text-[11px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] cursor-pointer ${
+              isActive
+                ? "font-bold text-white"
+                : "font-medium text-[#475569] hover:bg-white/75 hover:text-[#0F172A]"
+            }`}
+          >
+            {isActive && (
+              <motion.span
+                layoutId={`${layoutPrefix}-active-tab`}
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 32,
+                  mass: 0.8,
+                }}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-lg bg-[#1D4ED8] shadow-xs"
+              />
+            )}
+            <span className="relative z-10">{getTabLabel(project.dockLabel)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 function WindowIcon({ type }: { type: WindowType }) {
@@ -78,7 +191,11 @@ function ScreenshotSurface({
   );
 }
 
-export function ProjectStage({ projects }: ProjectStageProps) {
+export function ProjectStage({
+  projects,
+  focused = true,
+  onFocus,
+}: ProjectStageProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -92,6 +209,7 @@ export function ProjectStage({ projects }: ProjectStageProps) {
   const dragStartPosRef = useRef(0);
   const isDraggingRef = useRef(false);
   const didDragRef = useRef(false);
+  const wasFocusedOnPointerDownRef = useRef(focused);
   const [isDraggingUI, setIsDraggingUI] = useState(false);
 
   const activeProject = projects[activeIndex];
@@ -162,6 +280,7 @@ export function ProjectStage({ projects }: ProjectStageProps) {
   };
 
   const stepBy = (delta: number) => {
+    onFocus?.();
     targetRef.current += delta;
     setActiveIndex((prev) => wrapIndex(prev + delta, projects.length));
     setSlideIndex(0);
@@ -190,6 +309,8 @@ export function ProjectStage({ projects }: ProjectStageProps) {
 
   const handleStagePointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    wasFocusedOnPointerDownRef.current = focused;
+    onFocus?.();
     cancelAnimationFrame(rafRef.current);
     isDraggingRef.current = true;
     didDragRef.current = false;
@@ -260,98 +381,18 @@ export function ProjectStage({ projects }: ProjectStageProps) {
     <section
       id="projek"
       aria-roledescription="carousel"
-      aria-labelledby="projek-heading"
+      aria-label="Etalase Karya"
+      aria-describedby="projek-desc"
       onKeyDown={handleKeyDown}
-      className="flex w-full flex-col gap-4"
+      className="flex w-full flex-col gap-3"
     >
-      {/* Clear UX Section Header */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
-            ● Etalase Karya
-          </p>
-          <h2
-            id="projek-heading"
-            className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-[26px]"
-          >
-            Projek &amp; Tools yang Dibangun
-          </h2>
-          <p className="mt-0.5 text-sm text-[#475569]">
-            5 sistem web, aplikasi desktop, dan plugin SLiMS untuk efisiensi operasional perpustakaan.
-          </p>
-        </div>
-
-        <GlassPanel className="hidden w-fit items-center gap-2.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-[#475569] sm:inline-flex">
-          <span className="font-bold text-[#1D4ED8]">
-            {activeProject.indexLabel} / 0{projects.length}
-          </span>
-          <span aria-hidden="true" className="text-[#CBD5E1]">
-            |
-          </span>
-          <span>Klik kartu samping, dock di bawah, atau geser</span>
-        </GlassPanel>
-      </div>
-
-      {/* Centered Project Switcher Dock ABOVE Carousel (Desktop & Mobile) */}
-      <div className="flex justify-center">
-        <GlassPanel
-          variant="dock"
-          className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full px-2 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-1.5 sm:px-2.5"
-        >
-          <button
-            type="button"
-            onClick={() => stepBy(-1)}
-            aria-label="Projek sebelumnya"
-            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#475569] transition-all duration-150 hover:bg-white hover:text-[#0F172A] active:scale-95 lg:flex cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-
-          {projects.map((project, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => selectProject(idx)}
-                className={`relative shrink-0 rounded-full px-3.5 py-1.5 font-mono text-[11px] transition-colors duration-200 active:scale-[0.98] cursor-pointer ${
-                  isActive
-                    ? "font-bold text-white"
-                    : "font-medium text-[#475569] hover:bg-white/75 hover:text-[#0F172A]"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="project-dock-active-pill"
-                    transition={{
-                      type: "spring",
-                      stiffness: 420,
-                      damping: 32,
-                      mass: 0.8,
-                    }}
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-[#1D4ED8] shadow-[0_2px_10px_rgba(29,78,216,0.32)]"
-                  />
-                )}
-                <span className="relative z-10">{project.dockLabel}</span>
-              </button>
-            );
-          })}
-
-          <button
-            type="button"
-            onClick={() => stepBy(1)}
-            aria-label="Projek berikutnya"
-            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#475569] transition-all duration-150 hover:bg-white hover:text-[#0F172A] active:scale-95 lg:flex cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </GlassPanel>
-      </div>
+      <p id="projek-desc" className="sr-only">
+        5 sistem web, aplikasi desktop, dan plugin SLiMS untuk efisiensi operasional perpustakaan.
+      </p>
 
       {/* Desktop 3D Perspective Stage (Z-depth translate3d + rotateY + Edge Mask, no hover-scrubbing) */}
       <div
-        className="relative hidden h-[476px] w-full items-center justify-center overflow-hidden lg:flex"
+        className="relative hidden h-[555px] w-full items-center justify-center overflow-x-hidden overflow-y-visible py-2 lg:flex xl:h-[595px]"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
@@ -402,12 +443,15 @@ export function ProjectStage({ projects }: ProjectStageProps) {
                 onClick={() => {
                   if (didDragRef.current) return;
                   if (!isCenter) {
+                    onFocus?.();
                     selectProject(idx);
+                  } else if (!wasFocusedOnPointerDownRef.current) {
+                    onFocus?.();
                   } else {
                     setLightboxOpen(true);
                   }
                 }}
-                className={`group absolute w-[670px] will-change-transform ${
+                className={`group absolute w-[720px] xl:w-[790px] will-change-transform ${
                   isDraggingUI
                     ? "cursor-grabbing"
                     : isCenter
@@ -415,44 +459,59 @@ export function ProjectStage({ projects }: ProjectStageProps) {
                       : "cursor-pointer"
                 }`}
               >
-                <GlassPanel
-                  variant={isCenter ? "elevated" : "default"}
-                  className="flex flex-col gap-2.5 rounded-3xl p-3"
-                >
-                  {/* Thin Adaptive Title Bar */}
-                  <div
-                    onPointerDown={(e) => e.stopPropagation()}
-                    className="flex items-center justify-between gap-3 px-1.5 pt-0.5"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div aria-hidden="true" className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
-                      </div>
-                      <div className="flex min-w-0 items-center gap-2 rounded-lg bg-white/80 px-2.5 py-1 font-mono text-[11px] text-[#475569]">
-                        <WindowIcon type={project.windowType} />
-                        <span className="truncate">{project.titleBarLabel}</span>
-                      </div>
-                    </div>
-
-                    {isCenter ? (
-                      <button
-                        type="button"
-                        onClick={() => setLightboxOpen(true)}
-                        aria-label={`Perbesar screenshot ${project.title}`}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2E8F0]/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0F172A] transition-colors hover:bg-[#CBD5E1] cursor-pointer"
-                      >
-                        <Maximize2 className="h-3 w-3" />
-                        <span>Perbesar</span>
-                      </button>
+                <WindowChrome
+                  focused={isCenter ? focused : false}
+                  onFocus={onFocus}
+                  title={isCenter ? undefined : project.titleBarLabel}
+                  centerSlot={
+                    isCenter ? (
+                      <BrowserTabBar
+                        projects={projects}
+                        activeIndex={activeIndex}
+                        onSelect={(nextIdx) => {
+                          onFocus?.();
+                          selectProject(nextIdx);
+                        }}
+                        layoutPrefix="desktop-browser"
+                      />
+                    ) : undefined
+                  }
+                  rightSlot={
+                    isCenter ? (
+                      <span className="font-mono text-[11px] font-bold text-[#1D4ED8]">
+                        {activeProject.indexLabel} / 0{projects.length}
+                      </span>
                     ) : (
                       <span className="font-mono text-[10px] font-bold text-[#64748B]">
                         {project.indexLabel}
                       </span>
-                    )}
-                  </div>
-
+                    )
+                  }
+                  toolbarSlot={
+                    isCenter ? (
+                      <div
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center justify-between gap-3"
+                      >
+                        <div className="flex min-w-0 items-center gap-2 rounded-lg bg-white/85 px-2.5 py-1 font-mono text-[11px] text-[#475569] ring-1 ring-[#0F172A]/[0.06]">
+                          <WindowIcon type={project.windowType} />
+                          <span className="truncate">{project.titleBarLabel}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setLightboxOpen(true)}
+                          aria-label={`Perbesar screenshot ${project.title}`}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2E8F0]/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0F172A] transition-colors hover:bg-[#CBD5E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] cursor-pointer"
+                        >
+                          <Maximize2 className="h-3 w-3" />
+                          <span>Perbesar</span>
+                        </button>
+                      </div>
+                    ) : undefined
+                  }
+                  bodyClassName="p-2.5 pt-2"
+                >
                   {/* Pure Unobstructed 16:10 Screenshot Area */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#CBD5E1]/80 bg-[#F8FAFC]">
                     <ScreenshotSurface
@@ -493,42 +552,60 @@ export function ProjectStage({ projects }: ProjectStageProps) {
                       </div>
                     )}
                   </div>
-                </GlassPanel>
+                </WindowChrome>
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* Mobile Single-Card Draggable Screenshot Stage */}
+      {/* Mobile & Tablet Single-Card Draggable Screenshot Stage */}
       <motion.div
         key={activeProject.id}
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.18}
         onDragEnd={handleMobileDragEnd}
-        className="lg:hidden"
+        className="mx-auto w-full max-w-[840px] lg:hidden"
       >
-        <GlassPanel
-          variant="elevated"
-          className="flex flex-col gap-2.5 rounded-3xl p-2.5 sm:p-3"
-        >
-          <div className="flex items-center justify-between gap-2 px-1">
-            <div className="flex min-w-0 items-center gap-2 rounded-lg bg-white/75 px-2.5 py-1 font-mono text-[11px] text-[#475569]">
-              <WindowIcon type={activeProject.windowType} />
-              <span className="truncate">{activeProject.titleBarLabel}</span>
+        <WindowChrome
+          focused={focused}
+          onFocus={onFocus}
+          centerSlot={
+            <BrowserTabBar
+              projects={projects}
+              activeIndex={activeIndex}
+              onSelect={(nextIdx) => {
+                onFocus?.();
+                selectProject(nextIdx);
+              }}
+              layoutPrefix="mobile-browser"
+            />
+          }
+          rightSlot={
+            <span className="font-mono text-[11px] font-bold text-[#1D4ED8]">
+              {activeProject.indexLabel} / 0{projects.length}
+            </span>
+          }
+          toolbarSlot={
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2 rounded-lg bg-white/85 px-2.5 py-1 font-mono text-[11px] text-[#475569] ring-1 ring-[#0F172A]/[0.06]">
+                <WindowIcon type={activeProject.windowType} />
+                <span className="truncate">{activeProject.titleBarLabel}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={`Perbesar screenshot ${activeProject.title}`}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2E8F0]/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] cursor-pointer"
+              >
+                <Maximize2 className="h-3 w-3" />
+                <span>Perbesar</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              aria-label={`Perbesar screenshot ${activeProject.title}`}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2E8F0]/80 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0F172A] cursor-pointer"
-            >
-              <Maximize2 className="h-3 w-3" />
-              <span>Perbesar</span>
-            </button>
-          </div>
-
+          }
+          bodyClassName="p-2.5 pt-2"
+        >
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#CBD5E1]/80 bg-[#F8FAFC]">
             <button
               type="button"
@@ -563,8 +640,13 @@ export function ProjectStage({ projects }: ProjectStageProps) {
               </div>
             )}
           </div>
-        </GlassPanel>
+        </WindowChrome>
       </motion.div>
+
+      {/* One-line Stage Hint */}
+      <p className="text-center font-mono text-[11px] text-[#64748B]">
+        Klik kartu samping, dock di bawah, atau geser
+      </p>
 
       {/* Dedicated Stable Info Bar Below Stage (Zero Drag Conflict) */}
       <GlassPanel
