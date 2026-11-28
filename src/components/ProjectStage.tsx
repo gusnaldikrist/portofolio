@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Code2,
   Globe,
+  Layers,
   Maximize2,
   Monitor,
   Puzzle,
@@ -500,15 +501,35 @@ export function ProjectStage({
                   title={isCenter ? undefined : project.titleBarLabel}
                   centerSlot={
                     isCenter ? (
-                      <BrowserTabBar
-                        projects={projects}
-                        activeIndex={activeIndex}
-                        onSelect={(nextIdx) => {
-                          onFocus?.();
-                          selectProject(nextIdx);
-                        }}
-                        layoutPrefix="desktop-browser"
-                      />
+                      <div className="flex min-w-0 items-center gap-2">
+                        <div className="hidden shrink-0 items-center gap-1.5 pl-1 sm:flex">
+                          <span
+                            aria-hidden="true"
+                            className="h-3.5 w-px bg-[#0F172A]/10"
+                          />
+                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#1D4ED8]/12 text-[#1D4ED8]">
+                            <Layers className="h-3 w-3" strokeWidth={2.4} />
+                          </span>
+                          <span className="text-xs font-semibold tracking-tight text-[#0F172A]">
+                            Katalog Projek
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="ml-0.5 h-3.5 w-px bg-[#0F172A]/10"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <BrowserTabBar
+                            projects={projects}
+                            activeIndex={activeIndex}
+                            onSelect={(nextIdx) => {
+                              onFocus?.();
+                              selectProject(nextIdx);
+                            }}
+                            layoutPrefix="desktop-browser"
+                          />
+                        </div>
+                      </div>
                     ) : undefined
                   }
                   rightSlot={
@@ -517,8 +538,8 @@ export function ProjectStage({
                         {activeProject.indexLabel} / 0{projects.length}
                       </span>
                     ) : (
-                      <span className="font-mono text-[10px] font-bold text-[#64748B]">
-                        {project.indexLabel}
+                      <span className="whitespace-nowrap font-mono text-[10px] font-bold text-[#64748B]">
+                        {project.indexLabel} · {getTabLabel(project.dockLabel)}
                       </span>
                     )
                   }
@@ -625,15 +646,29 @@ export function ProjectStage({
           focused={focused}
           onFocus={onFocus}
           centerSlot={
-            <BrowserTabBar
-              projects={projects}
-              activeIndex={activeIndex}
-              onSelect={(nextIdx) => {
-                onFocus?.();
-                selectProject(nextIdx);
-              }}
-              layoutPrefix="mobile-browser"
-            />
+            <div className="flex min-w-0 items-center gap-1.5">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#1D4ED8]/12 text-[#1D4ED8]">
+                <Layers className="h-3 w-3" strokeWidth={2.4} />
+              </span>
+              <span className="hidden shrink-0 text-[11px] font-semibold tracking-tight text-[#0F172A] sm:inline">
+                Katalog Projek
+              </span>
+              <span
+                aria-hidden="true"
+                className="hidden h-3.5 w-px shrink-0 bg-[#0F172A]/10 sm:inline-block"
+              />
+              <div className="min-w-0 flex-1">
+                <BrowserTabBar
+                  projects={projects}
+                  activeIndex={activeIndex}
+                  onSelect={(nextIdx) => {
+                    onFocus?.();
+                    selectProject(nextIdx);
+                  }}
+                  layoutPrefix="mobile-browser"
+                />
+              </div>
+            </div>
           }
           rightSlot={
             <span className="font-mono text-[11px] font-bold text-[#1D4ED8]">
@@ -727,6 +762,10 @@ export function ProjectStage({
             className="flex w-full flex-col justify-between gap-3 sm:flex-row sm:items-center"
           >
             <div className="min-w-0 flex-1">
+              <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                Projek {activeProject.indexLabel} dari 0{projects.length} ·{" "}
+                {activeProject.category}
+              </p>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-base font-bold text-[#0F172A] sm:text-lg">
                   {activeProject.title}
