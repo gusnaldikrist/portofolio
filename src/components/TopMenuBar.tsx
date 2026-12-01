@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, Search, Terminal, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 
 export type SectionId = "profil" | "projek" | "publikasi-jejak";
 
@@ -88,9 +88,14 @@ export function TopMenuBar({
             aria-label="Kembali ke atas halaman Profil"
             className="flex min-h-[44px] items-center gap-2 rounded-md px-1 py-0.5 text-sm font-semibold tracking-tight text-slate-900 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer md:min-h-0"
           >
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-slate-900 text-white">
-              <Terminal className="h-3 w-3" strokeWidth={2.4} aria-hidden="true" />
-            </span>
+            <img
+              src="/images/gusnaldi-os-icon.png"
+              alt=""
+              width={22}
+              height={22}
+              decoding="async"
+              className="h-[22px] w-[22px] rounded-md object-cover ring-1 ring-slate-900/10"
+            />
             <span>gusnaldi.os</span>
           </button>
 
