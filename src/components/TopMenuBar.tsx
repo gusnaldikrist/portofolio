@@ -78,17 +78,18 @@ export function TopMenuBar({
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-11 border-b border-slate-200/80 bg-white/75 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 h-12 border-b border-slate-200/80 bg-white/80 backdrop-blur-md md:h-11">
       <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-4 sm:px-8">
         {/* Left: OS Brand + Flat Nav Links */}
         <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={() => handleLinkClick("profil")}
-            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-900 transition-opacity hover:opacity-80 cursor-pointer"
+            aria-label="Kembali ke atas halaman Profil"
+            className="flex min-h-[44px] items-center gap-2 rounded-md px-1 py-0.5 text-sm font-semibold tracking-tight text-slate-900 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer md:min-h-0"
           >
             <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-slate-900 text-white">
-              <Terminal className="h-3 w-3" strokeWidth={2.4} />
+              <Terminal className="h-3 w-3" strokeWidth={2.4} aria-hidden="true" />
             </span>
             <span>gusnaldi.os</span>
           </button>
@@ -105,7 +106,7 @@ export function TopMenuBar({
                   type="button"
                   onClick={() => handleLinkClick(item.id)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-md px-2.5 py-1 text-xs transition-colors cursor-pointer ${
+                  className={`rounded-md px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer ${
                     isActive
                       ? "bg-blue-50 font-medium text-blue-600"
                       : "font-medium text-slate-600 hover:bg-slate-100/70 hover:text-slate-900"
@@ -119,16 +120,17 @@ export function TopMenuBar({
         </div>
 
         {/* Right: Command Palette Trigger + Status/Clock + Mobile Menu */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onOpenCommandPalette}
+            aria-label="Buka pencarian cepat Command Palette (⌘K)"
             title="Buka Command Palette (⌘K / Ctrl+K)"
-            className="inline-flex items-center gap-2 rounded-md border border-slate-200/60 bg-slate-100/80 px-2.5 py-1 text-xs text-slate-500 transition-colors hover:bg-slate-200/80 hover:text-slate-700 cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-md border border-slate-200/60 bg-slate-100/80 text-xs text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer sm:h-auto sm:w-auto sm:px-2.5 sm:py-1"
           >
-            <Search className="h-3.5 w-3.5 text-slate-400" />
+            <Search className="h-4 w-4 text-slate-600 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Cari...</span>
-            <kbd className="hidden rounded border border-slate-200/80 bg-white/80 px-1 py-0.5 font-mono text-[10px] font-medium leading-none text-slate-500 sm:inline">
+            <kbd className="hidden rounded border border-slate-200/80 bg-white/80 px-1 py-0.5 font-mono text-[10px] font-medium leading-none text-slate-600 sm:inline">
               ⌘K
             </kbd>
           </button>
@@ -142,14 +144,14 @@ export function TopMenuBar({
               />
               <span>Available</span>
             </span>
-            <span aria-hidden="true" className="text-slate-300">
+            <span aria-hidden="true" className="text-slate-400">
               ·
             </span>
             <span>Garut, ID</span>
-            <span aria-hidden="true" className="text-slate-300">
+            <span aria-hidden="true" className="text-slate-400">
               ·
             </span>
-            <span className="tabular-nums text-slate-500">
+            <span className="tabular-nums text-slate-600">
               {wibTime ?? "--:-- WIB"}
             </span>
           </div>
@@ -160,12 +162,12 @@ export function TopMenuBar({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200/70 bg-white/80 text-slate-700 transition-colors hover:bg-slate-100 md:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200/70 bg-white/80 text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 md:hidden cursor-pointer"
           >
             {mobileMenuOpen ? (
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Menu className="h-4 w-4" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -185,7 +187,7 @@ export function TopMenuBar({
                   key={item.id}
                   type="button"
                   onClick={() => handleLinkClick(item.id)}
-                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
+                  className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer ${
                     isActive
                       ? "bg-blue-50 font-semibold text-blue-600"
                       : "font-medium text-slate-700 hover:bg-slate-100"

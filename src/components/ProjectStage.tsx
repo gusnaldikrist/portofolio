@@ -154,11 +154,14 @@ function WindowIcon({ type }: { type: WindowType }) {
 function ScreenshotSurface({
   project,
   slideIndex,
+  isPriority = false,
 }: {
   project: ProjectItem;
   slideIndex: number;
+  isPriority?: boolean;
 }) {
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+  const shouldReduceMotion = useReducedMotion();
   const currentShot = project.screenshots[slideIndex] ?? project.screenshots[0];
   const hasFailed = failedSrcs[currentShot.src];
 
@@ -169,11 +172,18 @@ function ScreenshotSurface({
           key={currentShot.src}
           src={currentShot.src}
           alt={currentShot.alt}
+          width={1280}
+          height={800}
+          loading={isPriority ? "eager" : "lazy"}
+          decoding="async"
           draggable={false}
-          initial={{ opacity: 0.4, scale: 0.99 }}
+          initial={shouldReduceMotion ? false : { opacity: 0.4, scale: 0.99 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0.4 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0.4 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.22,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           onError={() =>
             setFailedSrcs((prev) => ({ ...prev, [currentShot.src]: true }))
           }
@@ -460,7 +470,7 @@ export function ProjectStage({
               stepBy(-1);
             }}
             aria-label="Geser ke projek sebelumnya"
-            className="glass-dock absolute left-4 z-[120] flex h-11 w-11 items-center justify-center rounded-full text-[#0F172A] shadow-md transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+            className="glass-dock absolute left-4 z-[120] flex h-11 w-11 items-center justify-center rounded-full text-[#0F172A] shadow-md transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -473,7 +483,7 @@ export function ProjectStage({
               stepBy(1);
             }}
             aria-label="Geser ke projek berikutnya"
-            className="glass-dock absolute right-4 z-[120] flex h-11 w-11 items-center justify-center rounded-full text-[#0F172A] shadow-md transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+            className="glass-dock absolute right-4 z-[120] flex h-11 w-11 items-center justify-center rounded-full text-[#0F172A] shadow-md transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -506,8 +516,10 @@ export function ProjectStage({
                 }`}
               >
                 <WindowChrome
+                  windowName={project.title}
                   focused={isCenter ? focused : false}
                   onFocus={onFocus}
+                  onMaximize={isCenter ? () => setLightboxOpen(true) : undefined}
                   title={isCenter ? undefined : project.titleBarLabel}
                   centerSlot={
                     isCenter ? (
@@ -597,10 +609,11 @@ export function ProjectStage({
                   bodyClassName="p-2.5 pt-2"
                 >
                   {/* Pure Unobstructed 16:10 Screenshot Area */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#CBD5E1]/80 bg-[#F8FAFC]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#CBD5E1]/80 bg-slate-100">
                     <ScreenshotSurface
                       project={project}
                       slideIndex={isCenter ? slideIndex : 0}
+                      isPriority={isCenter && slideIndex === 0}
                     />
 
                     {isCenter && project.screenshots.length > 1 && (
@@ -653,8 +666,10 @@ export function ProjectStage({
         className="mx-auto w-full max-w-[840px] lg:hidden"
       >
         <WindowChrome
+          windowName={activeProject.title}
           focused={focused}
           onFocus={onFocus}
+          onMaximize={() => setLightboxOpen(true)}
           centerSlot={
             <div className="flex min-w-0 items-center gap-1.5">
               <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#1D4ED8]/12 text-[#1D4ED8]">
@@ -695,9 +710,9 @@ export function ProjectStage({
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label={`Perbesar screenshot ${activeProject.title}`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#E2E8F0]/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] cursor-pointer"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg bg-[#E2E8F0]/85 px-3 py-2 font-mono text-[11px] font-semibold text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 cursor-pointer sm:min-h-0 sm:px-2.5 sm:py-1 sm:text-[10px]"
               >
-                <Maximize2 className="h-3 w-3" />
+                <Maximize2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
                 <span>Perbesar</span>
               </button>
             </div>
@@ -720,25 +735,29 @@ export function ProjectStage({
           }
           bodyClassName="p-2.5 pt-2"
         >
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#CBD5E1]/80 bg-[#F8FAFC]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#CBD5E1]/80 bg-slate-100">
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label={`Buka preview layar penuh ${activeProject.title}`}
-              className="h-full w-full cursor-zoom-in text-left"
+              className="h-full w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1"
             >
-              <ScreenshotSurface project={activeProject} slideIndex={slideIndex} />
+              <ScreenshotSurface
+                project={activeProject}
+                slideIndex={slideIndex}
+                isPriority={slideIndex === 0}
+              />
             </button>
 
             {activeProject.screenshots.length > 1 && (
-              <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 rounded-full bg-[#0F172A]/80 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-sm">
+              <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1 rounded-full bg-[#0F172A]/85 px-2 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() => stepSlide(-1)}
                   aria-label="Screenshot sebelumnya"
-                  className="p-0.5 cursor-pointer"
+                  className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full hover:text-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 cursor-pointer"
                 >
-                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <span>
                   0{slideIndex + 1} / 0{activeProject.screenshots.length}
@@ -747,9 +766,9 @@ export function ProjectStage({
                   type="button"
                   onClick={() => stepSlide(1)}
                   aria-label="Screenshot berikutnya"
-                  className="p-0.5 cursor-pointer"
+                  className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full hover:text-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 cursor-pointer"
                 >
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -818,7 +837,7 @@ export function ProjectStage({
       </GlassPanel>
 
       {/* One-line Stage Hint */}
-      <p className="text-center font-mono text-[11px] text-[#64748B]">
+      <p className="text-center font-mono text-[11px] text-slate-600">
         Klik kartu samping, tab di atas, atau geser
       </p>
 

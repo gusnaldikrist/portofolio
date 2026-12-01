@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
+import { ToastProvider } from "@/components/ToastProvider";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -29,8 +30,10 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased text-[#0F172A]">
-        <AmbientBackdrop />
-        {children}
+        <ToastProvider>
+          <AmbientBackdrop />
+          {children}
+        </ToastProvider>
       </body>
     </html>
   );

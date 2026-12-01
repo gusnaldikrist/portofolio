@@ -26,6 +26,8 @@ export function HeroSection({
       className="mx-auto w-full max-w-[1040px] scroll-mt-16"
     >
       <WindowChrome
+        windowName="Profil"
+        collapsible
         title={
           <div className="flex items-center gap-2 pl-1">
             <span
@@ -38,13 +40,13 @@ export function HeroSection({
             <span className="text-xs font-semibold tracking-tight text-[#0F172A]">
               Profil
             </span>
-            <span className="hidden font-mono text-[11px] text-[#64748B] sm:inline">
+            <span className="hidden font-mono text-[11px] text-slate-600 sm:inline">
               / {profile.shortName.toLowerCase()}
             </span>
           </div>
         }
         rightSlot={
-          <span className="hidden font-mono text-[10px] font-medium text-[#64748B] sm:inline">
+          <span className="hidden font-mono text-[10px] font-medium text-slate-600 sm:inline">
             {profile.location}
           </span>
         }
@@ -63,6 +65,8 @@ export function HeroSection({
                   alt={`Foto profil ${profile.name}`}
                   width={144}
                   height={144}
+                  fetchPriority="high"
+                  decoding="async"
                   onError={() => setImgError(true)}
                   className="h-full w-full object-cover object-[50%_18%]"
                 />
@@ -114,10 +118,10 @@ export function HeroSection({
                 href={profile.cvPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 sm:w-auto lg:w-full"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 sm:min-h-[40px] sm:w-auto lg:w-full"
               >
                 <span>Unduh CV Lengkap (PDF)</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
               </a>
 
               <div className="w-full sm:w-[230px] lg:w-full">
@@ -132,7 +136,7 @@ export function HeroSection({
                 rel="noopener noreferrer"
                 aria-label="GitHub"
                 title="GitHub"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 motion-reduce:transition-none"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 motion-reduce:transition-none sm:h-9 sm:w-9"
               >
                 <svg
                   className="h-[16px] w-[16px]"
@@ -150,7 +154,7 @@ export function HeroSection({
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 motion-reduce:transition-none"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 motion-reduce:transition-none sm:h-9 sm:w-9"
               >
                 <svg
                   className="h-[15px] w-[15px]"
@@ -168,9 +172,9 @@ export function HeroSection({
                 rel="noopener noreferrer"
                 aria-label="Google Scholar"
                 title="Google Scholar"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 motion-reduce:transition-none"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0F172A] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/70 focus-visible:ring-offset-1 motion-reduce:transition-none sm:h-9 sm:w-9"
               >
-                <GraduationCap className="h-[16px] w-[16px]" strokeWidth={2} />
+                <GraduationCap className="h-[16px] w-[16px]" strokeWidth={2} aria-hidden="true" />
               </a>
             </div>
           </div>
