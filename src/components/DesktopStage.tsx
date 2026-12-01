@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   MotionConfig,
   motion,
@@ -10,7 +10,8 @@ import {
 } from "motion/react";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectStage } from "@/components/ProjectStage";
-import { BottomDock } from "@/components/BottomDock";
+import { TopMenuBar, type SectionId } from "@/components/TopMenuBar";
+import { CommandPalette } from "@/components/CommandPalette";
 import type { ProfileInfo, ProjectItem } from "@/data/portfolio";
 
 interface DesktopStageProps {
@@ -19,14 +20,20 @@ interface DesktopStageProps {
 }
 
 /**
- * Coherent macOS desktop stage containing Window A (Profil), Window B (Etalase),
- * orchestrated entrance motion, scroll-driven Hero depth recession, focus-swap state,
- * and BottomDock synchronization.
+ * Coherent macOS desktop stage containing TopMenuBar, CommandPalette (⌘K),
+ * Window A (Profil), Window B (Etalase), orchestrated entrance motion,
+ * scroll-driven Hero depth recession, and focus-swap state.
  */
 export function DesktopStage({ profile, projects }: DesktopStageProps) {
   const [focusedWindow, setFocusedWindow] = useState<"profil" | "etalase">(
     "etalase"
   );
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [externalSelect, setExternalSelect] = useState<{
+    index: number;
+    nonce: number;
+  } | null>(null);
+
   const heroScrollRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -39,8 +46,65 @@ export function DesktopStage({ profile, projects }: DesktopStageProps) {
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 20]);
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.7]);
 
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const handleNavigateSection = useCallback(
+    (id: SectionId) => {
+      if (id === "profil") {
+        setFocusedWindow("profil");
+      } else if (id === "projek") {
+        setFocusedWindow("etalase");
+      }
+
+      document.getElementById(id)?.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    },
+    [shouldReduceMotion]
+  );
+
+  const handleSelectProject = useCallback(
+    (index: number) => {
+      setFocusedWindow("etalase");
+      setExternalSelect((prev) => ({
+        index,
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
+      document.getElementById("projek")?.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    },
+    [shouldReduceMotion]
+  );
+
   return (
     <MotionConfig reducedMotion="user">
+      <TopMenuBar
+        onSectionSelect={handleNavigateSection}
+        onOpenCommandPalette={() => setPaletteOpen(true)}
+      />
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        profile={profile}
+        projects={projects}
+        onNavigateSection={handleNavigateSection}
+        onSelectProject={handleSelectProject}
+      />
+
       <div className="flex w-full flex-col items-center gap-4 sm:gap-5">
         {/* Window A: Profil (recedes smoothly into desktop depth when scrolled up) */}
         <motion.div
@@ -86,19 +150,10 @@ export function DesktopStage({ profile, projects }: DesktopStageProps) {
             projects={projects}
             focused={focusedWindow === "etalase"}
             onFocus={() => setFocusedWindow("etalase")}
+            externalSelect={externalSelect}
           />
         </motion.div>
       </div>
-
-      <BottomDock
-        onSectionSelect={(id) => {
-          if (id === "profil") {
-            setFocusedWindow("profil");
-          } else if (id === "projek") {
-            setFocusedWindow("etalase");
-          }
-        }}
-      />
     </MotionConfig>
   );
 }

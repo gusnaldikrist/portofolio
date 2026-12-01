@@ -23,7 +23,7 @@ export function HeroSection({
     <section
       id="profil"
       aria-labelledby="hero-name"
-      className="mx-auto w-full max-w-[1040px] scroll-mt-6"
+      className="mx-auto w-full max-w-[1040px] scroll-mt-16"
     >
       <WindowChrome
         title={

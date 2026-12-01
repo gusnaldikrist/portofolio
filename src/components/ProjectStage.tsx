@@ -32,6 +32,7 @@ interface ProjectStageProps {
   projects: ProjectItem[];
   focused?: boolean;
   onFocus?: () => void;
+  externalSelect?: { index: number; nonce: number } | null;
 }
 
 function getTabLabel(dockLabel: string) {
@@ -201,6 +202,7 @@ export function ProjectStage({
   projects,
   focused = true,
   onFocus,
+  externalSelect,
 }: ProjectStageProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -281,18 +283,26 @@ export function ProjectStage({
     };
   }, [apply3DTransforms]);
 
-  const selectProject = (nextTarget: number) => {
-    const wrapped = wrapIndex(nextTarget, projects.length);
-    const signedDelta = getSignedCircularOffset(
-      wrapped,
-      activeIndex,
-      projects.length
-    );
-    targetRef.current += signedDelta;
-    setActiveIndex(wrapped);
-    setSlideIndex(0);
-    startLoop();
-  };
+  const selectProject = useCallback(
+    (nextTarget: number) => {
+      const wrapped = wrapIndex(nextTarget, projects.length);
+      const signedDelta = getSignedCircularOffset(
+        wrapped,
+        activeIndex,
+        projects.length
+      );
+      targetRef.current += signedDelta;
+      setActiveIndex(wrapped);
+      setSlideIndex(0);
+      startLoop();
+    },
+    [activeIndex, projects.length, startLoop]
+  );
+
+  useEffect(() => {
+    if (!externalSelect) return;
+    selectProject(externalSelect.index);
+  }, [externalSelect, selectProject]);
 
   const stepBy = useCallback(
     (delta: number, shouldFocus = true) => {
@@ -420,7 +430,7 @@ export function ProjectStage({
       onMouseLeave={() => setIsStagePaused(false)}
       onFocusCapture={() => setIsStagePaused(true)}
       onBlurCapture={() => setIsStagePaused(false)}
-      className="flex w-full flex-col gap-3"
+      className="flex w-full scroll-mt-16 flex-col gap-3"
     >
       <p id="projek-desc" className="sr-only">
         5 sistem web, aplikasi desktop, dan plugin SLiMS untuk efisiensi operasional perpustakaan.
@@ -809,7 +819,7 @@ export function ProjectStage({
 
       {/* One-line Stage Hint */}
       <p className="text-center font-mono text-[11px] text-[#64748B]">
-        Klik kartu samping, dock di bawah, atau geser
+        Klik kartu samping, tab di atas, atau geser
       </p>
 
       <ScreenshotLightbox

@@ -31,6 +31,7 @@ export interface PublicationItem {
   indexBadge: string;
   url: string;
   summary: string;
+  tags: string[];
 }
 
 export interface ExperienceItem {
@@ -263,7 +264,8 @@ export const portfolioData: PortfolioData = {
       indexBadge: "SINTA 2",
       url: "https://ejournal.perpusnas.go.id/mp/article/view/5927",
       summary:
-        "Kajian bibliometrik dan SLR implementasi transformasi perpustakaan berbasis inklusi sosial nasional.",
+        "Kajian bibliometrik dan systematic literature review terhadap implementasi transformasi perpustakaan berbasis inklusi sosial di Indonesia periode 2018–2025.",
+      tags: ["SLR", "Bibliometrik", "Inklusi Sosial"],
     },
     {
       id: "pub-jip-2025",
@@ -274,7 +276,8 @@ export const portfolioData: PortfolioData = {
       indexBadge: "SINTA 4",
       url: "https://ejournal3.undip.ac.id/index.php/jip/article/view/52710",
       summary:
-        "Pemetaan tren riset dari pangkalan data 803 skripsi fakultas menggunakan Mendeley dan VOSviewer.",
+        "Pemetaan tren riset dan klaster kata kunci dari pangkalan data 803 skripsi fakultas menggunakan Mendeley dan VOSviewer.",
+      tags: ["Bibliometrik", "VOSviewer", "Mendeley"],
     },
     {
       id: "pub-icocas-2024",
@@ -284,7 +287,8 @@ export const portfolioData: PortfolioData = {
       indexBadge: "INTERNASIONAL",
       url: "https://www.atlantis-press.com/proceedings/icocas-24/126005731",
       summary:
-        "Tinjauan sistematis potensi pemanfaatan AI untuk peningkatan layanan perpustakaan.",
+        "Tinjauan sistematis potensi pemanfaatan generative AI untuk otomasi layanan referensi, literasi informasi, dan efisiensi operasional perpustakaan.",
+      tags: ["AI", "ChatGPT", "SLR"],
     },
   ],
   experiences: [
@@ -296,8 +300,10 @@ export const portfolioData: PortfolioData = {
       highlights: [
         "Mengembangkan sistem repositori mandiri SUAKA (447 karya ilmiah) serta menginisiasi alur serah simpan digital skripsi & laporan magang beserta SOP perpustakaan.",
         "Memproses ulang 947 judul (2.615 eksemplar) koleksi fisik dari nol ke OPAC SLiMS 9 Bulian serta menyelamatkan 166 arsip CD dan 803 metadata skripsi.",
+        "Menyusun pangkalan data 803 skripsi di Mendeley dan memetakan tren riset fakultas via VOSviewer hingga dipublikasikan di Jurnal Ilmu Perpustakaan (2025).",
         "Menerapkan otomasi pengolahan data dengan skrip Python & spreadsheet terstruktur untuk penyiapan pangkalan data dukung akreditasi program studi.",
-        "Mengompilasi direktori jurnal SINTA serta mengelola layanan sirkulasi harian dan pengecekan plagiarisme Turnitin.",
+        "Menyusun pedoman SOP perpustakaan (sirkulasi, pengolahan koleksi, panduan Turnitin) serta mengelola layanan sirkulasi harian & keanggotaan.",
+        "Mengompilasi direktori jurnal SINTA serta menjalankan pengecekan plagiarisme Turnitin bagi civitas akademika.",
       ],
     },
     {
@@ -329,7 +335,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "cred-dbs",
-      title: "DBS Foundation Coding Camp 2026 (Data Scientist)",
+      title: "DBS Foundation Coding Camp 2026",
       issuer: "Dicoding (Daring)",
       period: "Apr – Jun 2026",
       badge: "Data Scientist",
