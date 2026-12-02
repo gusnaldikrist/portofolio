@@ -88,10 +88,10 @@ export interface PortfolioData {
 export const portfolioData: PortfolioData = {
   profile: {
     name: "Gusnaldi Kristiadi Syah",
-    shortName: "GUSNALDI.OS",
+    shortName: "GUSNALDI.KS",
     roleBadge: "Pustakawan & Tech Enthusiast",
     location: "Garut, Jawa Barat",
-    bio: "Menjembatani tata kelola perpustakaan end-to-end dengan otomasi praktis & AI — dari revitalisasi koleksi dan OPAC SLiMS hingga membangun repositori mandiri SUAKA.",
+    bio: "Pustakawan yang mengelola layanan dan koleksi perpustakaan sekaligus membangun alat bantu kerja, seperti OPAC SLiMS, repositori SUAKA, dan skrip otomasi.",
     email: "gusnaldikrist@gmail.com",
     phone: "+6281214733783",
     avatarSrc: "/images/profile.jpg",
@@ -114,11 +114,11 @@ export const portfolioData: PortfolioData = {
       windowType: "web",
       titleBarLabel: "https://lib.fkominfo.uniga.ac.id",
       summary:
-        "Membuka akses daring 447 karya ilmiah kampus secara mandiri tanpa ketergantungan perangkat lunak berbayar.",
+        "Repositori web karya ilmiah untuk menyimpan, menelusuri, dan membaca skripsi secara daring dengan ekspor sitasi APA 7th dan BibTeX.",
       problem:
-        "Skripsi mahasiswa sebelumnya hanya tersimpan lokal dan sulit ditelusuri secara daring oleh sivitas akademika.",
+        "Arsip skripsi mahasiswa sebelumnya tersimpan di komputer lokal sehingga sulit ditelusuri secara daring.",
       solution:
-        "Membangun platform repositori web mandiri dengan pencarian cepat, pratinjau PDF publik, dan ekspor sitasi otomatis APA 7th & BibTeX.",
+        "Sistem web ini menyediakan pencarian metadata, pratinjau PDF di browser, dan ekspor sitasi APA 7th serta BibTeX.",
       liveUrl: "https://lib.fkominfo.uniga.ac.id",
       githubUrl: "https://github.com/gusnaldikrist/thesis-repo",
       screenshots: [
@@ -154,11 +154,11 @@ export const portfolioData: PortfolioData = {
       windowType: "plugin",
       titleBarLabel: "SLiMS 9 Bulian · Plugin Pelaporan (.xlsx)",
       summary:
-        "Mengotomasi laporan inventaris dan stok opname 21 kolom ke Excel (.xlsx) lengkap dengan hitung stok fisik otomatis.",
+        "Plugin SLiMS 9 Bulian untuk mengekspor data inventaris dan stok opname 21 kolom ke file Excel (.xlsx) dengan hitungan stok otomatis.",
       problem:
-        "Fitur ekspor bawaan SLiMS hanya mengunduh daftar judul tanpa menghitung stok eksemplar di rak, dipinjam, atau rusak.",
+        "Ekspor bawaan SLiMS hanya mengunduh daftar judul tanpa menghitung jumlah eksemplar di rak, dipinjam, atau rusak.",
       solution:
-        "Membuat plugin pelaporan 21 kolom yang merangkum satu judul satu baris dengan kalkulasi stok otomatis, freeze pane, dan filter siap pakai.",
+        "Plugin ini merangkum satu judul per baris dalam 21 kolom beserta total stok, freeze pane, dan filter tabel.",
       githubUrl: "https://github.com/gusnaldikrist/slims-export-koleksi-excel",
       screenshots: [
         {
@@ -183,11 +183,11 @@ export const portfolioData: PortfolioData = {
       windowType: "plugin",
       titleBarLabel: "SLiMS 9 Bulian · Kiosk Anjungan Mandiri",
       summary:
-        "Memungkinkan pemustaka meminjam dan memperpanjang masa pinjam buku secara mandiri via barcode scanner.",
+        "Plugin anjungan SLiMS 9 Bulian agar pemustaka dapat meminjam dan memperpanjang buku sendiri lewat pemindai barcode.",
       problem:
-        "Antrean layanan sirkulasi pada jam sibuk membutuhkan keterlibatan penuh pustakawan untuk transaksi rutin.",
+        "Antrean sirkulasi pada jam sibuk membuat pustakawan harus menangani transaksi pinjam dan perpanjangan rutin secara manual.",
       solution:
-        "Mengembangkan plugin anjungan mandiri (kiosk) terintegrasi SLiMS 9 Bulian dengan pemindaian kartu anggota dan barcode buku.",
+        "Anjungan kiosk ini membaca kartu anggota dan barcode buku lalu mencatat transaksi langsung ke database SLiMS 9 Bulian.",
       screenshots: [
         {
           src: "/images/projects/slims-kiosk-1.png",
@@ -211,11 +211,11 @@ export const portfolioData: PortfolioData = {
       windowType: "desktop",
       titleBarLabel: "PINDEX.exe · Pencarian Dokumen Kerja",
       summary:
-        "Aplikasi desktop Windows untuk temu balik cepat dokumen kerja, SOP operasional, dan logbook tanpa koneksi internet.",
+        "Aplikasi desktop Windows offline untuk mencari dokumen kerja, SOP operasional, dan logbook di folder lokal.",
       problem:
-        "Berkas SOP operasional dan arsip kerja harian yang tersebar di folder lokal memakan waktu saat dicari mendadak.",
+        "Berkas SOP dan arsip kerja yang tersebar di banyak folder lokal memakan waktu saat dicari.",
       solution:
-        "Membangun aplikasi desktop ringan berbasis offline-first untuk mengindeks dan menelusuri dokumen kerja secara instan.",
+        "Aplikasi ini mengindeks folder lokal agar pengguna dapat mencari isi dan nama dokumen kerja tanpa koneksi internet.",
       screenshots: [
         {
           src: "/images/projects/pindex-1.png",
@@ -234,11 +234,11 @@ export const portfolioData: PortfolioData = {
       windowType: "web",
       titleBarLabel: "https://biblio-dash.vercel.app",
       summary:
-        "Mengonversi metadata sitasi penelitian (.bib) menjadi tabel spreadsheet (.xlsx) untuk analisis tren riset dan kata kunci.",
+        "Alat web untuk membantu penelitian bibliometrik dengan mengubah file metadata sitasi (.bib) menjadi tabel spreadsheet (.xlsx) agar mudah dianalisis.",
       problem:
-        "Pengolahan file bibliografi (.bib) secara manual untuk tabulasi tren publikasi dan kolaborasi penulis membutuhkan langkah berulang.",
+        "Pengolahan file bibliografi (.bib) secara manual untuk tabulasi tren publikasi dan kolaborasi penulis memerlukan banyak langkah berulang.",
       solution:
-        "Menghadirkan web tool praktis untuk mengekstrak metadata .bib langsung menjadi laporan tabular siap olah.",
+        "Alat web ini membaca file .bib lalu mengekspor daftar penulis, tahun, sumber, dan kata kunci ke format tabel.",
       liveUrl: "https://biblio-dash.vercel.app/",
       screenshots: [
         {
@@ -261,7 +261,7 @@ export const portfolioData: PortfolioData = {
         "Bibliometric-Systematic Literature Review Implementasi Transformasi Perpustakaan Berbasis Inklusi Sosial di Indonesia Periode 2018-2025",
       venue: "Media Pustakawan",
       year: 2026,
-      indexBadge: "SINTA 2",
+      indexBadge: "SINTA 4",
       url: "https://ejournal.perpusnas.go.id/mp/article/view/5927",
       summary:
         "Kajian bibliometrik dan systematic literature review terhadap implementasi transformasi perpustakaan berbasis inklusi sosial di Indonesia periode 2018–2025.",
@@ -273,7 +273,7 @@ export const portfolioData: PortfolioData = {
         "Analisis Bibliometrik Kajian Fenomenologi pada Skripsi Mahasiswa Ilmu Komunikasi Universitas Garut Periode 2013-2024",
       venue: "Jurnal Ilmu Perpustakaan (JIP)",
       year: 2025,
-      indexBadge: "SINTA 4",
+      indexBadge: "NON-SINTA",
       url: "https://ejournal3.undip.ac.id/index.php/jip/article/view/52710",
       summary:
         "Pemetaan tren riset dan klaster kata kunci dari pangkalan data 803 skripsi fakultas menggunakan Mendeley dan VOSviewer.",
@@ -284,7 +284,7 @@ export const portfolioData: PortfolioData = {
       title: "ChatGPT Potential for Improving Library Services",
       venue: "ICOCAS 2024 · Atlantis Press",
       year: 2024,
-      indexBadge: "INTERNASIONAL",
+      indexBadge: "PROSIDING",
       url: "https://www.atlantis-press.com/proceedings/icocas-24/126005731",
       summary:
         "Tinjauan sistematis potensi pemanfaatan generative AI untuk otomasi layanan referensi, literasi informasi, dan efisiensi operasional perpustakaan.",

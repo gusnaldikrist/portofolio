@@ -96,7 +96,7 @@ export function TopMenuBar({
               decoding="async"
               className="h-[22px] w-[22px] rounded-md object-cover ring-1 ring-slate-900/10"
             />
-            <span>gusnaldi.os</span>
+            <span>gusnaldi.ks</span>
           </button>
 
           <nav
