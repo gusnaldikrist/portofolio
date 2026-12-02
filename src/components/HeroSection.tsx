@@ -72,10 +72,6 @@ export function HeroSection({
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1D4ED8]/25 via-transparent to-[#0F172A]/20 mix-blend-color"
-                />
-                <span
-                  aria-hidden="true"
                   className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_20px_rgba(255,255,255,0.45)]"
                 />
               </>
