@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Briefcase, GraduationCap } from "lucide-react";
+import { ArrowUpRight, BookOpen, Briefcase } from "lucide-react";
 import { WindowChrome } from "@/components/WindowChrome";
 import type {
   CredentialItem,
@@ -244,8 +244,16 @@ export function ResearchAndTrackRecord({
             <div className="flex flex-col gap-2 rounded-xl border border-[#CBD5E1]/70 bg-white/80 px-3.5 py-2.5">
               <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DBEAFE] text-[#1D4ED8]">
-                    <GraduationCap className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white p-1">
+                    <img
+                      src="/images/undip-logo.png"
+                      alt="Logo Universitas Diponegoro"
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                    />
                   </span>
                   <div>
                     <p className="text-sm font-bold text-[#0F172A]">
